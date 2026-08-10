@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install next@latest --no-audit --no-fund 2>&1)",
+      "PowerShell(node -e \"console.log\\(require\\('./node_modules/next/package.json'\\).version\\)\")",
+      "PowerShell(npx next build 2>&1)"
+    ]
+  }
+}
