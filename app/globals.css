@@ -1,12 +1,14 @@
 :root {
-  --navy: #0d3350;
-  --navy-deep: #082539;
-  --gold: #e8a021;
-  --teal: #0e7b6c;
-  --ink: #0b1a26;
-  --paper: #f6f4ef;
-  --muted: rgba(246, 244, 239, 0.66);
-  --line: rgba(246, 244, 239, 0.14);
+  /* sampled directly from the logo artwork */
+  --navy: #002c50;
+  --gold: #e39a1f;
+  --teal: #0d726a;
+
+  --navy-soft: #0a4270;
+  --ink: #14202b;
+  --paper: #fbf9f5;
+  --paper-2: #ffffff;
+  --line: rgba(0, 44, 80, 0.12);
   --maxw: 1080px;
 }
 
@@ -25,11 +27,11 @@ body {
 body {
   min-height: 100vh;
   background:
-    radial-gradient(1100px 700px at 15% -10%, rgba(14, 123, 108, 0.28), transparent 60%),
-    radial-gradient(900px 600px at 95% 10%, rgba(232, 160, 33, 0.16), transparent 55%),
-    linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    radial-gradient(900px 620px at 12% -12%, rgba(13, 114, 106, 0.13), transparent 62%),
+    radial-gradient(760px 520px at 98% 4%, rgba(227, 154, 31, 0.16), transparent 58%),
+    linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 46%, #f2efe8 100%);
   background-attachment: fixed;
-  color: var(--paper);
+  color: var(--ink);
   font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
@@ -47,7 +49,7 @@ a {
 
 /* ---------- header ---------- */
 .site-header {
-  padding: 40px 0 8px;
+  padding: 44px 0 8px;
 }
 
 .logo {
@@ -66,13 +68,14 @@ a {
   align-items: center;
   gap: 10px;
   padding: 7px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(13, 114, 106, 0.28);
   border-radius: 999px;
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
-  background: rgba(246, 244, 239, 0.04);
+  color: var(--teal);
+  font-weight: 600;
+  background: rgba(13, 114, 106, 0.07);
 }
 
 .dot {
@@ -80,16 +83,16 @@ a {
   height: 7px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 0 0 rgba(232, 160, 33, 0.7);
+  box-shadow: 0 0 0 0 rgba(227, 154, 31, 0.75);
   animation: pulse 2.4s ease-out infinite;
 }
 
 @keyframes pulse {
   70% {
-    box-shadow: 0 0 0 9px rgba(232, 160, 33, 0);
+    box-shadow: 0 0 0 9px rgba(227, 154, 31, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(232, 160, 33, 0);
+    box-shadow: 0 0 0 0 rgba(227, 154, 31, 0);
   }
 }
 
@@ -99,6 +102,7 @@ h1 {
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-weight: 700;
+  color: var(--navy);
 }
 
 h1 .accent {
@@ -108,14 +112,15 @@ h1 .accent {
 .tagline {
   margin: 18px 0 0;
   font-size: clamp(17px, 2.3vw, 22px);
-  letter-spacing: 0.02em;
-  color: rgba(246, 244, 239, 0.9);
+  letter-spacing: 0.01em;
+  color: var(--navy-soft);
+  font-weight: 500;
 }
 
 .lede {
   margin: 22px 0 0;
   max-width: 60ch;
-  color: var(--muted);
+  color: #4a5b68;
   font-size: 16.5px;
 }
 
@@ -124,7 +129,7 @@ h1 .accent {
   width: 96px;
   margin: 30px 0 0;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--gold), var(--teal));
+  background: linear-gradient(90deg, var(--navy), var(--gold) 55%, var(--teal));
 }
 
 /* ---------- pillars ---------- */
@@ -139,22 +144,30 @@ h1 .accent {
 }
 
 .card {
-  padding: 22px;
+  padding: 24px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(246, 244, 239, 0.045);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 44, 80, 0.04), 0 12px 28px rgba(0, 44, 80, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0, 44, 80, 0.05), 0 18px 38px rgba(0, 44, 80, 0.09);
 }
 
 .card h3 {
   margin: 0 0 8px;
   font-size: 16px;
   letter-spacing: 0.01em;
+  color: var(--navy);
 }
 
 .card p {
   margin: 0;
   font-size: 14.5px;
-  color: var(--muted);
+  color: #4a5b68;
 }
 
 .card .tick {
@@ -163,7 +176,7 @@ h1 .accent {
   height: 3px;
   border-radius: 3px;
   margin-bottom: 14px;
-  background: var(--teal);
+  background: var(--navy);
 }
 
 .card:nth-child(2) .tick {
@@ -171,7 +184,7 @@ h1 .accent {
 }
 
 .card:nth-child(3) .tick {
-  background: #4aa3c7;
+  background: var(--teal);
 }
 
 /* ---------- contact ---------- */
@@ -185,8 +198,8 @@ h1 .accent {
   font-size: 13px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
+  color: var(--teal);
+  font-weight: 700;
 }
 
 .contact-grid {
@@ -201,14 +214,14 @@ h1 .accent {
 .contact-grid span {
   font-size: 15px;
   text-decoration: none;
-  color: rgba(246, 244, 239, 0.92);
+  color: var(--navy);
   border-bottom: 1px solid transparent;
   transition: border-color 0.18s ease, color 0.18s ease;
 }
 
 .contact-grid a:hover {
-  color: var(--gold);
-  border-bottom-color: var(--gold);
+  color: var(--teal);
+  border-bottom-color: var(--teal);
 }
 
 .cta {
@@ -218,17 +231,18 @@ h1 .accent {
   margin-top: 26px;
   padding: 13px 24px;
   border-radius: 999px;
-  background: var(--gold);
-  color: var(--ink);
-  font-weight: 650;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
   font-size: 15px;
   text-decoration: none;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
 .cta:hover {
+  background: var(--navy-soft);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(232, 160, 33, 0.28);
+  box-shadow: 0 10px 26px rgba(0, 44, 80, 0.24);
 }
 
 /* ---------- socials + footer ---------- */
@@ -245,14 +259,15 @@ h1 .accent {
   height: 40px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  color: rgba(246, 244, 239, 0.85);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--navy);
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .socials a:hover {
-  background: rgba(246, 244, 239, 0.08);
-  color: var(--gold);
-  border-color: var(--gold);
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
 }
 
 .site-footer {
@@ -260,7 +275,7 @@ h1 .accent {
   padding: 22px 0 40px;
   border-top: 1px solid var(--line);
   font-size: 13px;
-  color: rgba(246, 244, 239, 0.5);
+  color: #6b7a86;
 }
 
 .site-footer p {
